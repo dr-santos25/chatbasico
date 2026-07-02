@@ -1,0 +1,9 @@
+=== Iniciando bateria de testes da arquitetura Pub/Sub ===
+
+PASS - Entrega correta (1 pub -> 1 sub)
+PASS - Isolamento entre topicos (sub de #dev nao recebe #geral)
+PASS - Multiplos usuarios simultaneos (20 subs x 10 msgs) :: esperado=200 recebido=200
+PASS - Latencia de entrega (localhost) :: p50=0ms p95=1ms max=41ms (n=50)
+PASS - Reconexao (subscriber volta a receber apos queda) :: antes=true depois=true
+
+=== Resultado final: 5/5 testes aprovados ===

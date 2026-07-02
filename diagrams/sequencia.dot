@@ -1,0 +1,22 @@
+digraph Sequencia {
+  rankdir=TB;
+  bgcolor="white";
+  fontname="Helvetica";
+  node [fontname="Helvetica", fontsize=11, shape="box", style="filled", fillcolor="#f4f6fb", color="#5b8cff"];
+  edge [fontname="Helvetica", fontsize=10];
+
+  A [label="Cliente A\n(publisher)"];
+  B [label="Broker Aedes"];
+  C [label="Cliente B\n(subscriber #geral)"];
+  D [label="Cliente C\n(subscriber #geral)"];
+  E [label="Cliente D\n(subscriber #dev)"];
+
+  A -> B [label="1. CONNECT"];
+  C -> B [label="2. CONNECT + SUBSCRIBE(chat/geral)"];
+  D -> B [label="3. CONNECT + SUBSCRIBE(chat/geral)"];
+  E -> B [label="4. CONNECT + SUBSCRIBE(chat/dev)"];
+  A -> B [label="5. PUBLISH(chat/geral, {sender:A, content:'oi'})"];
+  B -> C [label="6. mensagem entregue"];
+  B -> D [label="7. mensagem entregue"];
+  B -> E [label="(nao recebe - topico diferente)", style=dashed, color="#c0392b", fontcolor="#c0392b"];
+}

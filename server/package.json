@@ -1,0 +1,16 @@
+{
+  "name": "chat-pubsub-server",
+  "version": "1.0.0",
+  "description": "Sistema de Chat Basico com arquitetura Publish/Subscribe (MQTT via Aedes)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node ../tests/test-pubsub.js"
+  },
+  "dependencies": {
+    "aedes": "^0.51.3",
+    "aedes-server-factory": "^0.2.1",
+    "express": "^4.19.2",
+    "mqtt": "^5.15.1"
+  }
+}

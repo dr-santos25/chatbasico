@@ -1,0 +1,34 @@
+digraph Componentes {
+  rankdir=LR;
+  bgcolor="white";
+  fontname="Helvetica";
+  node [fontname="Helvetica", fontsize=11, style="filled", shape="box", margin="0.25,0.15"];
+  edge [fontname="Helvetica", fontsize=10];
+
+  subgraph cluster_clients {
+    label="Clientes Web (Navegador)";
+    style="rounded"; color="#5b8cff"; fontcolor="#5b8cff";
+    A1 [label="Cliente A\n(mqtt.js sobre WebSocket)", fillcolor="#e8efff", color="#5b8cff"];
+    A2 [label="Cliente B\n(mqtt.js sobre WebSocket)", fillcolor="#e8efff", color="#5b8cff"];
+    A3 [label="Cliente C\n(mqtt.js sobre WebSocket)", fillcolor="#e8efff", color="#5b8cff"];
+  }
+
+  subgraph cluster_broker {
+    label="Servidor (Node.js)";
+    style="rounded"; color="#2ecf9d"; fontcolor="#178f6c";
+    Broker [label="Broker MQTT\n(Aedes)", shape="cylinder", fillcolor="#e3fbf3", color="#178f6c"];
+    HTTP [label="Servidor HTTP\n(Express)\nserve a UI estatica", fillcolor="#f4f6fb", color="#8890a0"];
+    WS [label="Listener WebSocket\n(porta 8888)", fillcolor="#e3fbf3", color="#178f6c"];
+    TCP [label="Listener TCP/MQTT\n(porta 1883)", fillcolor="#e3fbf3", color="#178f6c"];
+  }
+
+  Topics [label="Topicos\nchat/geral\nchat/dev\nchat/aleatorio", shape="note", fillcolor="#fff6da", color="#b8860b"];
+
+  A1 -> WS [label="publish / subscribe"];
+  A2 -> WS [label="publish / subscribe"];
+  A3 -> WS [label="publish / subscribe"];
+  WS -> Broker;
+  TCP -> Broker [label="clientes MQTT\nnativos / testes"];
+  Broker -> Topics [dir=both, label="roteamento\npor topico"];
+  HTTP -> A1 [style=dashed, label="serve index.html/js"];
+}
